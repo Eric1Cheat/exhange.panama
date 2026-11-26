@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exchange Panamá</title>
+<meta name="description" content="Prototipo académico: calcula en dólares el costo completo de comprar o vender activos virtuales en Panamá, con 3D, realidad virtual y aumentada.">
+<link rel="icon" type="image/svg+xml" href="assets/images/logo-mark.svg">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script defer src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="#inicio" aria-label="Inicio"><img src="assets/images/logo-mark.svg" alt="" width="38" height="38"><span>Exchange Panamá</span></a>
+      <div class="hdr-r"><nav class="nv" aria-label="Secciones"><a href="#mercado">Mercado</a><a href="#pasos">Cómo funciona</a><a href="#pagos">Pagos</a><a href="#explora">3D · VR · AR</a><a href="#aprende">Aprende</a></nav><button class="tg" type="button" id="tema">Cambiar tema</button></div>
+    </div>
+    <div class="ticker" aria-hidden="true"><div class="tk" id="tk"></div></div>
+    <div class="hero" id="inicio">
+      <div>
+        <h1>Del dólar al mundo cripto, con claridad y en español</h1>
+        <p class="lead">Mira el precio, calcula cuántos dólares pagarías y conoce la comisión antes de hacer nada.</p>
+        <ul>
+          <li>Costo completo en dólares, sin letra pequeña</li>
+          <li>Pensado para quien empieza en Panamá</li>
+          <li>Explicaciones cortas en cada paso</li>
+          <li>Paga con Yappy, tarjeta, Zinli o transferencia ACH</li>
+        </ul>
+      </div>
+      <div class="calc" id="calculadora">
+        <h2>Calcula tu costo</h2>
+        <div class="seg" role="group" aria-label="Tipo de operación">
+          <button type="button" id="b-buy" aria-pressed="true">Comprar</button>
+          <button type="button" id="b-sell" aria-pressed="false">Vender</button>
+        </div>
+        <div class="field"><label for="activo">Activo virtual</label><select id="activo"></select></div>
+        <div class="field">
+          <label for="monto" id="l-monto">¿Cuántos dólares quieres gastar?</label>
+          <div class="money"><span>$</span><input id="monto" type="text" inputmode="decimal" value="100" autocomplete="off"></div>
+          <input id="rango" type="range" min="10" max="5000" step="10" value="100" aria-label="Ajustar monto">
+          <div class="chips" aria-label="Montos rápidos"><button type="button" data-v="50">$50</button><button type="button" data-v="100">$100</button><button type="button" data-v="500">$500</button><button type="button" data-v="1000">$1,000</button></div>
+        </div>
+        <div class="out" id="out" aria-live="polite"></div>
+        <button class="btn" id="seguir" type="button" style="margin-top:16px">Continuar con la compra</button>
+        <p class="fine">Verás el costo completo otra vez antes de pagar. Precio de referencia al 18 de noviembre de 2026.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="blk rv" id="mercado"><div class="wrap">
+  <h2>Precios del mercado</h2>
+  <p class="sub">Precios en dólares de los activos más conocidos. Toca un encabezado para ordenar o escribe para buscar.</p>
+  <div class="tools">
+    <div class="field"><label for="buscar">Buscar activo</label><input id="buscar" type="search" placeholder="Bitcoin, ETH, USDT…" autocomplete="off"></div>
+    <p class="date" id="fecha"></p>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr>
+      <th aria-sort="none"><button type="button" data-k="name">Activo</button></th>
+      <th class="num" aria-sort="none"><button type="button" data-k="price">Precio (USD)</button></th>
+      <th class="num" aria-sort="none"><button type="button" data-k="chg">Cambio 24 h</button></th>
+      <th class="num"><span class="sr">Acción</span></th>
+    </tr></thead>
+    <tbody id="filas"></tbody>
+  </table></div>
+</div></section>
+
+<section class="blk rv" id="pasos"><div class="wrap">
+  <h2>Cómo funciona</h2>
+  <p class="sub">Comprar o vender toma cuatro pasos y siempre ves el costo antes de pagar.</p>
+  <ol class="steps">
+    <li class="on"><span class="n">1</span><b>Eliges el activo y el monto</b><small>Compra o vende en dólares</small></li>
+    <li class="on"><span class="n">2</span><b>Revisas el costo completo</b><small>Comisión, rampa y diferencia de precio</small></li>
+    <li class="on"><span class="n">3</span><b>Eliges cómo pagar</b><small>Yappy, tarjeta, Zinli o ACH</small></li>
+    <li class="on"><span class="n">4</span><b>Confirmas y recibes</b><small>Tu activo, o tus dólares si vendes</small></li>
+    
+    
+  </ol>
+</div></section>
+
+<section class="blk rv" id="pagos"><div class="wrap">
+  <h2>Paga como prefieras</h2>
+  <p class="sub">Métodos que se usan en Panamá, siempre en dólares.</p>
+  <div class="pays" id="pays"></div>
+</div></section>
+
+<section class="blk rv" id="explora"><div class="wrap">
+  <h2>Explora en 3D, VR y AR</h2>
+  <p class="sub">La misma moneda de Exchange Panamá en dos experiencias: una escena de realidad virtual y un modelo que puedes poner sobre tu mesa con la cámara del celular.</p>
+  <div class="xr">
+    <article class="xr-card">
+      <h3><img src="assets/icons/vr.svg" alt="" width="26" height="26">Realidad virtual</h3>
+      <div class="xr-view">
+        <a-scene embedded vr-mode-ui="enabled: true" renderer="antialias: true; colorManagement: true" loading-screen="enabled: false">
+          <a-assets><img id="cara" src="assets/images/coin-face.png" alt=""></a-assets>
+          <a-sky color="#0A101D"></a-sky>
+          <a-entity light="type: ambient; intensity: 0.8"></a-entity>
+          <a-entity light="type: directional; intensity: 0.9" position="2 4 3"></a-entity>
+          <a-entity position="0 1.6 -3" animation="property: rotation; to: 0 360 0; loop: true; dur: 9000; easing: linear">
+            <a-cylinder radius="0.9" height="0.14" rotation="90 0 0" segments-radial="48" material="color: #F39A4A; metalness: 0.7; roughness: 0.3"></a-cylinder>
+            <a-circle radius="0.8" src="#cara" position="0 0 0.075" material="transparent: true; shader: flat"></a-circle>
+            <a-circle radius="0.8" src="#cara" position="0 0 -0.075" rotation="0 180 0" material="transparent: true; shader: flat"></a-circle>
+          </a-entity>
+          <a-text value="Exchange Panamá" align="center" color="#F4F1EA" width="5" position="0 3.2 -3"></a-text>
+          <a-plane rotation="-90 0 0" width="30" height="30" color="#18223A" position="0 0 0"></a-plane>
+          <a-entity camera look-controls="touchEnabled: false" position="0 1.6 0"></a-entity>
+        </a-scene>
+      </div>
+      <p class="xr-note" id="vr-estado" aria-live="polite">Cargando escena…</p>
+    </article>
+    <article class="xr-card">
+      <h3><img src="assets/icons/ar.svg" alt="" width="26" height="26">Realidad aumentada</h3>
+      <div class="xr-view">
+        <model-viewer id="moneda-ar" src="assets/models/coin.glb" alt="Moneda de Exchange Panamá en 3D" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" camera-controls auto-rotate shadow-intensity="1" interaction-prompt="none">
+          <button slot="ar-button" class="btn xr-btn" type="button">Ver en mi mesa (AR)</button>
+        </model-viewer>
+      </div>
+      <p class="xr-note" id="ar-estado" aria-live="polite">Cargando modelo…</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="blk rv" id="aprende"><div class="wrap">
+  <h2>Aprende lo básico</h2>
+  <p class="sub">Cuatro términos que vas a ver seguido, explicados sin tecnicismos.</p>
+  <div class="learn-grid"><div class="learn">
+    <details><summary>¿Qué es un activo virtual?</summary><p>Algo de valor que solo existe en internet. Bitcoin y Ethereum son los más conocidos.</p></details>
+    <details><summary>¿Qué es una moneda estable (stablecoin)?</summary><p>Un activo virtual que intenta valer siempre un dólar, como USDT o USDC. Sirve para guardar o mover dólares por internet sin que el precio suba y baje tanto.</p></details>
+    <details><summary>¿Qué es un exchange?</summary><p>El lugar donde se compran, se venden y se cambian los activos virtuales. Es como una casa de cambio, pero en internet.</p></details>
+    <details><summary>¿Qué es una rampa de liquidez en dólares?</summary><p>El puente entre el dinero normal y el mundo cripto. La rampa de entrada pasa tus dólares a activos virtuales; la de salida los devuelve a dólares. Panamá usa el dólar, por eso esta rampa tiene mucho sentido aquí.</p></details>
+  </div>
+  <img class="art" src="assets/images/hero-panama.svg" alt="Ilustración del horizonte de la Ciudad de Panamá con una moneda" width="520" height="420" loading="lazy"></div>
+</div></section>
+
+<section class="blk rv" id="riesgos"><div class="wrap">
+  <div class="risk">
+    <h3><img src="assets/icons/shield.svg" alt="" width="26" height="26">Lo que debes saber antes de empezar</h3>
+    <ul>
+      <li>Los precios suben y bajan mucho. Puedes perder parte o todo lo que inviertas.</li>
+      <li>Antes de pagar siempre ves el costo completo y el monto que vas a recibir.</li>
+      <li>Nada de lo que ves aquí es asesoría financiera.</li>
+    </ul>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>Universidad de Panamá, CRU de Coclé · Lic. en Gerencia de Comercio Electrónico. Proyecto académico: los pagos y las operaciones de este sitio son una simulación y no mueven dinero.</p>
+  <p>Gil, Zulay · González, Eric · Arias, Osdali</p>
+  <p>Precios de referencia del 18 de noviembre de 2026 (CoinMarketCap, vía iProUP).</p>
+</div></footer>
+
+<dialog id="ck" aria-labelledby="ckt"><div class="ckh"><h2 id="ckt">Pagar</h2><button class="x" type="button" id="ckx" aria-label="Cerrar">×</button></div><div class="ckb" id="ckb"></div></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/moment.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/locale/es.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/components/PriceRow.js"></script>
+<script src="js/components/PayCard.js"></script>
+<script src="js/components/Ticker.js"></script>
+<script src="js/calculator.js"></script>
+<script src="js/market.js"></script>
+<script src="js/checkout.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/xr.js"></script>
+<script src="js/App.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+/* responsive.css — adaptación a tabletas y celulares (cargar al final) */
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:28px;padding-bottom:40px}.steps{grid-template-columns:repeat(2,1fr)}.date{margin-left:0}}
+@media (max-width:480px){body{font-size:16px}.calc{padding:18px}.steps{grid-template-columns:1fr}}
+@media (max-width:900px){.pays{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.pays{grid-template-columns:1fr}.two{grid-template-columns:1fr}.nv{display:none}}
+@media (max-width:900px){.learn-grid{grid-template-columns:1fr}.art{display:none}.xr{grid-template-columns:1fr}}
+@media (max-width:480px){.xr-view{height:300px}}

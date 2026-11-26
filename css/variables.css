@@ -1,0 +1,19 @@
+/* variables.css — colores, tipografías y modo oscuro */
+:root{
+  --bg:#F5F7FA; --surface:#FFFFFF; --ink:#1B2740; --muted:#566178; --line:#DCE1E9;
+  --hero:#233049; --hero-ink:#F4F1EA; --orange:#F39A4A; --orange-ink:#8A4308; --soft:#FFF4E6;
+  --up:#1D7549; --down:#B3361F; --focus:#C0561A;
+  --head:"Bricolage Grotesque","Trebuchet MS",Arial,sans-serif; --body:"Instrument Sans","Segoe UI",Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1626; --surface:#18223A; --ink:#EEF1F6; --muted:#A3AEC2; --line:#2B3856;
+    --hero:#0A101D; --orange-ink:#F7B273; --soft:#2A2A33; --up:#5CC795; --down:#F28B76; --focus:#F7B273; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1626; --surface:#18223A; --ink:#EEF1F6; --muted:#A3AEC2; --line:#2B3856;
+  --hero:#0A101D; --orange-ink:#F7B273; --soft:#2A2A33; --up:#5CC795; --down:#F28B76; --focus:#F7B273; color-scheme:dark;
+}

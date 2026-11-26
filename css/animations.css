@@ -1,0 +1,19 @@
+/* animations.css — animaciones y transiciones */
+@keyframes drift{to{transform:translate(90px,-60px) scale(1.2)}}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}}
+.hero h1{animation:up .8s .05s both}.hero p.lead{animation:up .8s .2s both}.hero ul{animation:up .8s .32s both}.calc{animation:fade .9s .25s both}
+@keyframes mq{to{transform:translateX(-50%)}}
+.calc{transition:transform .15s ease-out;will-change:transform}
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+tbody tr{transition:background .2s}tbody tr:hover{background:var(--soft)}
+#filas tr{animation:up .45s both}#filas tr:nth-child(2){animation-delay:.05s}#filas tr:nth-child(3){animation-delay:.1s}#filas tr:nth-child(4){animation-delay:.15s}#filas tr:nth-child(5){animation-delay:.2s}#filas tr:nth-child(6){animation-delay:.25s}
+.steps li{transition:transform .3s,box-shadow .3s,border-color .3s}.steps li:hover{transform:translateY(-8px);box-shadow:0 16px 30px rgba(10,16,29,.16);border-color:var(--orange)}
+.steps .on .n{animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(243,154,74,.6)}70%,100%{box-shadow:0 0 0 14px rgba(243,154,74,0)}}
+details{transition:border-color .2s}details:hover,details[open]{border-color:var(--orange)}
+.pop{animation:pop .35s}@keyframes pop{40%{transform:scale(1.07)}}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes fall{to{transform:translateY(420px) rotate(540deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
